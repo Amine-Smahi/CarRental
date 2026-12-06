@@ -50,8 +50,8 @@
 				if(isset($_POST['login'])){
 					include 'includes/config.php';
 					
-					$uname = $_POST['uname'];
-					$pass = $_POST['pass'];
+					$uname = $conn->real_escape_string($_POST['uname']);
+					$pass = $conn->real_escape_string($_POST['pass']);
 					
 					$query = "SELECT * FROM admin WHERE uname = '$uname' AND pass = '$pass'";
 					$rs = $conn->query($query);
